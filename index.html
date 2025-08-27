@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MS Protfolio </title>
+    <meta name="theme-color" content="#0a0f14">
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+      /* Tailwind runtime config for custom colors */
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              hacker: {
+                bg: '#0a0f14',
+                panel: 'rgba(13,19,26,0.6)',
+                neon: '#00ff9c',
+                accent: '#00d1ff'
+              }
+            }
+          }
+        }
+      };
+    </style>
+</head>
+<body class="min-h-screen text-gray-200 bg-[radial-gradient(ellipse_at_top,_#0f172a_0%,_#0a0f14_60%)] selection:bg-emerald-500/20 selection:text-emerald-300">
+
+    <!-- Floating Matrix-ish background pattern -->
+    <canvas id="bg-matrix" class="fixed inset-0 -z-10 opacity-15"></canvas>
+
+    <!-- Centered Glassmorphic Sticky Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50">
+      <nav class="relative mx-auto max-w-6xl">
+        <!-- Hexagonal Background Layer -->
+        <div class="absolute inset-0 overflow-hidden">
+          <div class="navbar-hex-bg"></div>
+        </div>
+        
+        <!-- Navbar Content -->
+        <div class="relative z-10 flex items-center justify-between px-6 py-4">
+          <!-- Logo -->
+          <div class="text-2xl font-orbitron font-bold text-cyan-300 tracking-wider">
+            MS
+          </div>
+          
+          <!-- Navigation Links -->
+          <ul class="hidden md:flex space-x-6 text-sm font-roboto tracking-wide">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+
+          <!-- Mobile Hamburger Menu -->
+          <button id="mobile-menu-toggle" class="md:hidden text-2xl text-cyan-300 focus:outline-none">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+
+          <!-- Mobile Menu Overlay -->
+          <div id="mobile-menu" class="fixed inset-0 z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
+            <div class="flex justify-end p-6">
+              <button id="mobile-menu-close" class="text-2xl text-cyan-300 focus:outline-none">
+                <i class="fa-solid fa-times"></i>
+              </button>
+            </div>
+            <div class="flex-grow flex items-center justify-center bg-[#0d1926]">
+              <ul class="flex flex-col items-center space-y-6 text-lg font-roboto tracking-wide">
+                <li><a href="#home" class="mobile-nav-link">Home</a></li>
+                <li><a href="#about" class="mobile-nav-link">About</a></li>
+                <li><a href="#portfolio" class="mobile-nav-link">Portfolio</a></li>
+                <li><a href="#services" class="mobile-nav-link">Services</a></li>
+                <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Home -->
+    <section id="home" class="relative overflow-hidden">
+      <div class="container mx-auto px-6 py-24 md:py-32 grid md:grid-cols-2 items-center gap-12">
+        <!-- Left text -->
+        <div>
+          <p class="font-mono text-emerald-300 text-xl">$ <span class="text-gray-200 text-lg">Hello World! I am</span></p>
+          <h1 class="mt-4 text-5xl md:text-7xl font-extrabold leading-tight">
+            <span id="typing" class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-300 to-purple-400 text-6xl"></span>
+          </h1>
+          <p class="mt-6 text-gray-300 max-w-xl text-xl leading-relaxed">"Designing intuitive interfaces, seamless user experiences, and pixel-perfect visuals with a creative, modern edge."</p>
+          <div class="mt-10 flex gap-4">
+            <a href="#portfolio" class="btn btn-success rounded-xl shadow-[0_0_20px_rgba(0,255,156,0.25)] text-lg px-6 py-3">View Work</a>
+            <a href="#contact" class="btn btn-outline-info rounded-xl text-lg px-6 py-3">Hire Me</a>
+          </div>
+        </div>
+        <!-- Right image placeholder -->
+        <div class="relative w-full max-w-xl mx-auto">
+          <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/30 via-cyan-400/20 to-purple-500/20 rounded-3xl blur-2xl -z-10 opacity-70"></div>
+          <img src="assets/img/IMG-20250823-WA0044-removebg-preview (1).png" alt="Profile" class="relative w-full mx-auto rounded-3xl shadow-[0_25px_50px_-15px_rgba(0,209,255,0.3)] transition duration-300 transform hover:scale-[1.02]" onerror="console.error('Image failed to load'); this.src='https://dummyimage.com/600x700/0b1220/16f2a5.png&text=Your+PNG+Here'" onload="console.log('Image loaded successfully')">
+        </div>
+      </div>
+    </section>
+
+    <!-- Moving horizontal label (Marquee) -->
+    <section aria-label="ticker" class="py-2 border-y border-white/5 bg-black/20">
+      <div class="overflow-hidden">
+        <div id="ticker" class="flex gap-12 whitespace-nowrap will-change-transform text-emerald-300/80 font-mono text-sm py-2">
+          <span>HTML • CSS • JavaScript • Python • React • C# • Laravel • SQL • PHP • Node.js • Figma • Canva • WordPress • Photoshop • Illustrator • Frontend Developer • Backend Developer • UI & UX Designer • Graphic Designer</span>
+          <span aria-hidden="true">HTML • CSS • JavaScript • Python • React • C# • Laravel • SQL • PHP • Node.js • Figma • Canva • WordPress • Photoshop • Illustrator • Frontend Developer • Backend Developer • UI & UX Designer • Graphic Designer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" class="container mx-auto px-6 py-24">
+      <div class="grid md:grid-cols-[1fr_2fr] gap-12 items-center">
+        <!-- Left image with 3D tilt -->
+        <div class="perspective-1000">
+          <div class="tilt-card glass p-2 rounded-3xl border border-white/10 shadow-[0_0_40px_-10px_rgba(0,209,255,0.4)]">
+            <img src="assets/img/20240817_172758.jpg" alt="About Me" class="rounded-2xl object-cover w-full h-[500px]" onerror="this.src='https://dummyimage.com/700x700/0b1220/00d1ff.png&text=About+PNG'">
+          </div>
+        </div>
+        <!-- Right content --> 
+        <div>
+          <h3 class="text-2xl md:text-3xl font-bold text-emerald-300">Who I am ?</h3>
+          <p class="mt-4 text-gray-300 leading-7">I'm a passionate software engineer and creative technologist with a keen eye for innovative solutions. Bridging the gap between design and functionality, I specialize in crafting robust web applications and intuitive user experiences. My approach combines technical expertise with strategic thinking, ensuring that every project not only meets but exceeds expectations.</p>
+          <p class="mt-2 text-cyan-300"><i class="fa-regular fa-envelope mr-2"></i> mohammedshazan.org@gmail.com</p>
+
+          <div class="mt-5 flex gap-4 text-xl">
+            <a href="https://github.com/Shazan404" target="_blank" class="social"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/mohammed-shazan-a79877203/" target="_blank" class="social"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://www.behance.net/mohamedshazan1" target="_blank" class="social"><i class="fa-brands fa-behance"></i></a>
+          </div>
+
+          <div class="mt-6">
+            <a href="#" class="btn btn-outline-success rounded-xl"><i class="fa-solid fa-download mr-2"></i>Download CV</a>
+          </div>
+
+          <!-- Education Journey -->
+          <h4 class="mt-12 text-xl font-semibold text-emerald-300">Education Journey</h4>
+          <div class="mt-6 relative">
+            <div class="absolute left-3 md:left-4 top-0 bottom-0 w-[2px] bg-gradient-to-b from-emerald-400/60 to-cyan-400/40"></div>
+            <ul class="space-y-6">
+              <li class="edu-item">
+                <div class="edu-dot"></div>
+                <div>
+                  <h5 class="edu-title">BSc Software Engineering — London Metropolitan University</h5>
+                  <p class="edu-time">2025 — Present</p>
+                </div>
+              </li>
+              <li class="edu-item">
+                <div class="edu-dot"></div>
+                <div>
+                  <h5 class="edu-title">Higher National Diploma — Esoft Metro Campus</h5>
+                  <p class="edu-time">2022 — 2024</p>
+                </div>
+              </li>
+              <li class="edu-item">
+                <div class="edu-dot"></div>
+                <div>
+                  <h5 class="edu-title">Diploma in ICT — Esoft Metro Campus</h5>
+                  <p class="edu-time">2018 — 2019</p>
+                </div>
+              </li>
+              <li class="edu-item">
+                <div class="edu-dot"></div>
+                <div>
+                  <h5 class="edu-title">G.C.E Advanced Level — Zahira College Anuradhapura</h5>
+                  <p class="edu-time">2018</p>
+                </div>
+              </li>
+              <li class="edu-item">
+                <div class="edu-dot"></div>
+                <div>
+                  <h5 class="edu-title">G.C.E Ordinary Level — Zahira College Anuradhapura</h5>
+                  <p class="edu-time">2015</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 bg-white/5">
+      <div class="container mx-auto px-6">
+        <h3 class="text-center text-3xl font-bold text-emerald-300">Services</h3>
+        <div class="mt-12 grid md:grid-cols-3 gap-8">
+          <div class="service-card">
+            <div class="service-border"></div>
+            <div class="p-6">
+              <h5 class="text-xl font-semibold text-cyan-300">UI & UX Design</h5>
+              <p class="mt-3 text-gray-300">Human-centered interfaces, design systems, and prototyping that balance elegance with clarity.</p>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="service-border"></div>
+            <div class="p-6">
+              <h5 class="text-xl font-semibold text-cyan-300">Web Development</h5>
+              <p class="mt-3 text-gray-300">Responsive, accessible, and secure web apps with modern stacks and best practices.</p>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="service-border"></div>
+            <div class="p-6">
+              <h5 class="text-xl font-semibold text-cyan-300">Graphic Design</h5>
+              <p class="mt-3 text-gray-300">Brand assets, illustrations, and motion graphics with a distinct cyber aesthetic.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="container mx-auto px-6 py-24 bg-[rgba(15,23,42,0.2)]">
+      <h3 class="text-3xl font-bold text-emerald-300 text-center mb-12">Skills</h3>
+      <div class="max-w-4xl mx-auto space-y-12">
+        <!-- Frontend -->
+        <div class="skills-section">
+          <h5 class="text-xl text-cyan-300 font-semibold mb-6 text-center">Frontend Skills</h5>
+          <div class="skills-grid skills-vertical">
+            <div class="skill-img" data-name="HTML">
+              <img src="assets/img/html.png" alt="HTML5">
+            </div>
+            <div class="skill-img" data-name="CSS">
+              <img src="assets/img/css.png" alt="CSS3">
+            </div>
+            <div class="skill-img" data-name="JavaScript">
+              <img src="assets/img/JS.jpg" alt="JavaScript">
+            </div>
+            <div class="skill-img" data-name="Python">
+              <img src="assets/img/py.png" alt="Python">
+            </div>
+            <div class="skill-img" data-name="React">
+              <img src="assets/img/React.png" alt="React">
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="skills-section">
+          <h5 class="text-xl text-cyan-300 font-semibold mb-6 text-center">Backend Skills</h5>
+          <div class="skills-grid skills-vertical">
+            <div class="skill-img" data-name="C#">
+              <img src="assets/img/hhhh.png" alt="C#">
+            </div>
+            <div class="skill-img" data-name="Laravel">
+              <img src="assets/img/laravel.jpg" alt="Laravel">
+            </div>
+            <div class="skill-img" data-name="SQL">
+              <img src="assets/img/SQL.jpg" alt="SQL">
+            </div>
+            <div class="skill-img" data-name="PHP">
+              <img src="assets/img/php.png" alt="PHP">
+            </div>
+            <div class="skill-img" data-name="Node.js">
+              <img src="assets/img/node.png" alt="Node Js">
+            </div>
+          </div>
+        </div>
+
+        <!-- Design -->
+        <div class="skills-section">
+          <h5 class="text-xl text-cyan-300 font-semibold mb-6 text-center">Design Skills</h5>
+          <div class="skills-grid skills-vertical">
+            <div class="skill-img" data-name="Figma">
+              <img src="assets/img/figma.jpg" alt="Figma">
+            </div>
+            <div class="skill-img" data-name="Canva">
+              <img src="assets/img/Canva.jpeg" alt="Canva">
+            </div>
+            <div class="skill-img" data-name="WordPress">
+              <img src="assets/img/WordPress.com-Logo.wine.png" alt="WordPress">
+            </div>
+            <div class="skill-img" data-name="Photoshop">
+              <img src="assets/img/Adobe-Photoshop-Logo-2015-2019.png" alt="Photoshop">
+            </div>
+            <div class="skill-img" data-name="Illustrator">
+              <img src="assets/img/adobe-illustrator-logo-png_seeklogo-380559.png" alt="Illustrator">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Slider -->
+    <section id="portfolio" class="py-24 bg-white/5">
+      <div class="container mx-auto px-6">
+        <h3 class="text-3xl font-bold text-emerald-300 text-center">Portfolio</h3>
+        <div class="relative mt-12">
+          <button id="prevProject" class="slider-arrow left-0"><i class="fa-solid fa-arrow-left"></i></button>
+          <button id="nextProject" class="slider-arrow right-0"><i class="fa-solid fa-arrow-right"></i></button>
+
+          <div id="projectStage" class="glass rounded-3xl border border-white/10 p-4 md:p-6">
+            <div class="grid md:grid-cols-[70%_30%] gap-6 items-center">
+              <div class="overflow-hidden rounded-2xl">
+                <img id="projectImage" src="https://dummyimage.com/1280x800/0b1220/16f2a5.png&text=Project+Image" class="w-full h-full object-cover rounded-2xl" alt="Project">
+              </div>
+              <div>
+                <h5 id="projectTitle" class="text-xl font-semibold text-cyan-300">Project Title</h5>
+                <p id="projectDesc" class="mt-3 text-gray-300">Short project description goes here with focus on goals and outcome.</p>
+                <div class="mt-4 flex flex-wrap gap-2" id="projectTags"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container mx-auto px-6 py-24">
+      <h3 class="text-3xl font-bold text-emerald-300 text-center">Contact</h3>
+      <div class="mt-12 max-w-4xl mx-auto">
+        <!-- Form -->
+        <div class="mb-10">
+          <h5 class="text-xl font-semibold text-cyan-300 mb-4">Contact Now</h5>
+          <form class="glass p-6 rounded-2xl border border-white/10" onsubmit="event.preventDefault();sendMessage();">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control bg-white/5 border-white/10 text-white" id="name" required>
+              </div>
+              <div>
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control bg-white/5 border-white/10 text-white" id="email" required>
+              </div>
+            </div>
+            <div class="mt-4">
+              <label class="form-label">Message</label>
+              <textarea id="message" rows="5" class="form-control bg-white/5 border-white/10 text-white" required></textarea>
+            </div>
+            <button class="btn btn-success mt-4 rounded-xl mx-auto block transform transition duration-300 hover:scale-105 hover:brightness-125 shadow-[0_0_20px_rgba(0,255,156,0.4)] hover:shadow-[0_0_30px_rgba(0,255,156,0.6)] text-center px-6 py-3 neon-button">send message</button>
+          </form>
+        </div>
+        
+        <!-- Keep in touch -->
+        <div>
+          <h5 class="text-xl font-semibold text-cyan-300 mb-4">Keep in Touch</h5>
+          <div class="glass rounded-2xl p-6 border border-white/10">
+            <div class="mt-4 space-y-3 text-gray-300">
+              <p><i class="fa-regular fa-envelope mr-2 text-emerald-300"></i> mohammedshazan.org@gamil.com</p>
+              <p><i class="fa-solid fa-phone mr-2 text-emerald-300"></i> +94 71111 1111</p>
+              <p><i class="fa-solid fa-map-marker-alt mr-2 text-emerald-300"></i> Anuradhapura, Sri Lanka</p>
+              <div class="flex gap-4 text-2xl mt-4">
+                <a href="https://github.com/Shazan404" target="_blank" class="social"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/mohammed-shazan-a79877203/" target="_blank" class="social"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.behance.net/mohamedshazan1" target="_blank" class="social"><i class="fa-brands fa-behance"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative overflow-hidden">
+      <div class="container mx-auto px-6 py-10 text-center">
+        <div class="relative">
+          <div class="absolute inset-x-0 -top-10 h-20 bg-gradient-to-b from-emerald-500/10 to-transparent blur-2xl"></div>
+          <p class="text-sm text-gray-400">© <span id="year"></span> MS — Crafted with <span class="text-emerald-400">&lt;code/&gt;</span> and curiosity.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
